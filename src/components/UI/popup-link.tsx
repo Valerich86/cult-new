@@ -40,7 +40,7 @@ export default function PopupLink({
       whileInView={{ height: 50, opacity: 0.9 }}
       viewport={{ once: false, amount: 0.6 }}
       transition={{ duration: 0.2, ease: "easeOut", delay: 0.5 }}
-      className="w-full flex justify-center items-center bg-brown absolute bottom-0 left-0 shadow-xs"
+      className="w-full flex justify-center items-center bg-brown absolute bottom-0 left-0 shadow-xs z-100"
     >
       <Link href={href} target={blank ? "_blank" : "_self"}>
         <LinkInner

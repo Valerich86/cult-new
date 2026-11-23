@@ -23,9 +23,10 @@ export default async function Home() {
     Folder,
     Awaited<ReturnType<typeof getGallery>>
   > = {} as any;
+  console.log("home mounted")
 
   for (const folder of folders) {
-    gallery[folder] = await getGallery(folder, 10, true);
+    gallery[folder] = await getGallery(folder, 20, true);
   }
   let news: News[] = [];
 

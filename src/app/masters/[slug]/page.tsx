@@ -8,6 +8,7 @@ import ImageBlock from "../../../components/UI/image-block";
 import { mastersInfo } from "../../../lib/text";
 import TextBlock from "../../../components/UI/text-block";
 import Decor from "../../../components/UI/decor";
+import Socials from "../../../components/UI/socials";
 
 export async function generateMetadata(props: {
   params: Promise<{ slug: string }>;
@@ -49,9 +50,17 @@ export default async function InfoPage(props: {
       >
         <div
           className={`lg:w-1/2 w-full h-screen lg:h-full ${font_accent.className} 
-            lg:mr-2 text-4xl sm:text-5xl lg:text-6xl flex items-center`}
+            lg:mr-2 text-4xl sm:text-5xl lg:text-6xl flex items-center relative`}
         >
           {info.name}
+          <div className="absolute bottom-0 left-0 pb-5 lg:pb-0">
+            <Socials
+              vk_href={info.vk_href || undefined}
+              tg_href={info.tg_href || undefined}
+              phone_href={info.phone_href || undefined}
+              phone={info.phone || undefined}
+            />
+          </div>
         </div>
         <div className="lg:w-1/2 w-full h-screen lg:h-full relative bg-primary border-4 border-primary">
           <ImageBlock src={info.src} alt={info.alt} priority />

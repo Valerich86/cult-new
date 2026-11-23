@@ -2,57 +2,60 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
+import { usePathname } from "next/navigation";
 
-interface CookieBannerProps {
-  onConsentGiven?: () => void;
-  onRevoke?: () => void;
+const CONSENT_KEY = "cult-consent";
+
+type Consent = "accepted" | "declined" | null;
+
+function readConsent(): Consent {
+  const v = localStorage.getItem(CONSENT_KEY);
+  return v === "true" ? "accepted" : v === "false" ? "declined" : null;
 }
 
-export default function CookieBanner({
-  onConsentGiven,
-  onRevoke,
-}: CookieBannerProps) {
-  const [isVisible, setIsVisible] = useState<boolean>(false);
-  const [hasConsent, setHasConsent] = useState<boolean>(false);
+export default function CookieBanner() {
+  const pathname = usePathname();
+  const [decision, setDecision] = useState<Consent>(null);
+  const [ready, setReady] = useState(false);
+  const isHiddenPath =
+    pathname === "/privacy" ||
+    pathname.startsWith("/admin") ||
+    pathname.startsWith("/auth");
 
   useEffect(() => {
-    const path = window.location.pathname;
-    if (
-      path === "/privacy" ||
-      path.startsWith("/admin") ||
-      path.startsWith("/auth")
-    ) {
-      setIsVisible(false);
-      return;
-    }
-    const accepted = localStorage.getItem("cult-consent") === "true";
-    setHasConsent(accepted);
+    setDecision(readConsent());
+    setReady(true);
 
-    // Показываем баннер, только если согласия ещё нет
-    if (!accepted) {
-      setIsVisible(true);
-    }
+    // Возможность открыть баннер заново (например, из футера)
+    const open = () => setDecision(null);
+    window.addEventListener("open-consent", open);
+    return () => window.removeEventListener("open-consent", open);
   }, []);
 
   const handleAccept = () => {
-    localStorage.setItem("cult-consent", "true");
-    setIsVisible(false);
-    window.dispatchEvent(new Event("consent-changed")); // ← Метрика смонтируется
+    localStorage.setItem(CONSENT_KEY, "true");
+    setDecision("accepted");
+    window.dispatchEvent(new Event("consent-changed")); // Метрика смонтируется без перезагрузки
   };
 
   const handleRevoke = () => {
-    localStorage.removeItem("cult-consent");
-    setIsVisible(false);
-    // Метрика уже загружена, корректно «выгрузить» её нельзя — просто перезагружаем страницу
-    window.location.reload();
+    const wasAccepted = readConsent() === "accepted";
+    localStorage.setItem(CONSENT_KEY, "false");
+    setDecision("declined");
+    window.dispatchEvent(new Event("consent-changed"));
+    if (wasAccepted) {
+      // Метрика уже была загружена — «выгрузить» её нельзя, чистый вариант: перезагрузка
+      window.location.reload();
+    }
+    // Если согласия раньше не было — перезагрузка не нужна, баннер просто исчезает
   };
 
-  if (hasConsent || !isVisible) {
+  if (!ready || isHiddenPath || decision !== null) {
     return null;
   }
 
   return (
-    <div className="fixed bottom-0 left-0 right-0 z-50 w-full bg-white shadow x-spacing py-2 animate-bunner">
+    <div className="fixed bottom-0 left-0 right-0 z-50 w-full bg-white shadow x-spacing py-2 animate-banner">
       <div className="flex flex-wrap justify-center xl:justify-between items-center gap-y-2 w-full">
         <div className="text-sm text-brown/70 text-center w-full">
           <p>
@@ -84,3 +87,6 @@ export default function CookieBanner({
     </div>
   );
 }
+
+
+

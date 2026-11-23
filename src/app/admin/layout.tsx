@@ -4,7 +4,7 @@ import { redirect } from "next/navigation";
 import Decor from "../../components/UI/decor";
 
 export const metadata: Metadata = {
-  title: "CULT - Административная панель"
+  title: "Административная панель"
 };
 
 const links = [

@@ -5,7 +5,7 @@ import Link from "next/link";
 export const metadata: Metadata = {
   title: "Политика конфиденциальности",
   description:
-    "Политика использования Яндекс Метрики на сайте тату-салона CULT",
+    "Политика использования Яндекс Метрики на сайте тату-студии CULT",
 };
 
 export default function PrivacyPolicy() {
@@ -15,13 +15,14 @@ export default function PrivacyPolicy() {
         <h1
           className={`${font_accent.className} text-3xl sm:text-7xl xl:text-5xl text-center xl:text-start`}
         >
-          Политика конфиденциальности
+          Политика конфиденциальности    
         </h1>
         <section className="border-b border-white text-gray-500 w-full text-center xl:text-start">
-          <span>Редакция от 18.11.2026</span>
+          <span>Редакция от 23.11.2026</span>
         </section>
+      <p>В данный момент персональные данные пользователей не собираются, сервис Яндекс.Метрика отключен</p>
 
-        <section>
+        {/* <section>
           <strong className="uppercase">1.Общие положения</strong>
           <p>
             Настоящая политика распространяется на сайт{" "}
@@ -40,7 +41,10 @@ export default function PrivacyPolicy() {
             >
               tanforever@mail.ru
             </a>{" , "}
-            тел: +7(963)017-30-55
+            тел: +7(963)017-30-55. 
+            Правовое основание обработки персональных данных: 	
+            обработка персональных данных осуществляется с согласия субъекта 
+            персональных данных на обработку его персональных данных (ст.6 ч.1 п.1 152-ФЗ).
           </p>
         </section>
 
@@ -48,8 +52,8 @@ export default function PrivacyPolicy() {
           <strong className="uppercase">2.Какие cookies мы собираем</strong>
           <p>
             При наличие вашего согласия используются аналитические cookies
-            сервиса «Яндекс.Метрика» ООО «Яндекс» (119021, Москва, ул. Льва Толстого, 16) с целью анализа посещаемости сайта: источники
-            трафика, страницы, время на сайте, карты кликов, вебвизор. 
+            сервиса «Яндекс.Метрика» ООО «Яндекс» (119021, Москва, ул. Льва Толстого, 16) с целью анализа посещаемости сайта: 
+            источники трафика, страницы, время на сайте, карты кликов, вебвизор. 
             Также собираются обезличенные данные, такие как IP-адрес, версия браузера, геолокация. 
             Данные хранятся на серверах Яндекса. Политика конфиденциальности Яндекса:{" "}
             <a
@@ -65,8 +69,7 @@ export default function PrivacyPolicy() {
             >
               https://yandex.ru/legal/metrica_termsofuse
             </a>{" . "}
-            Срок хранения: до 1 года. Основание: согласие пользователя (ст. 6 ч.
-            1 п. 1 152-ФЗ).
+            Срок хранения: до 1 года. 
           </p>
         </section>
 
@@ -85,9 +88,10 @@ export default function PrivacyPolicy() {
                 устанавливаются.
               </li>
             </ul>
-            Ваш выбор сохраняется в localStorage браузера под ключом
-            cult_consent. Данные сайта можно очистить в браузере — баннер
-            появится снова.
+            Ваш выбор сохраняется в localStorage браузера под ключом cult_consent. 
+            Вы можете в любое время отозвать согласие на использование cookies. 
+            Для этого используйте кнопку "Настройки cookies" в футере (нижней части) сайта, затем — "Отклонить".
+            Также данные сайта можно очистить в браузере (об этом ниже) — баннер появится снова.
           </p>
         </section>
 
@@ -154,14 +158,14 @@ export default function PrivacyPolicy() {
           <p>
             По вопросам использования cookies: 
             <a
-              href="mailto:ryazanov_suspense@mail.ru"
+              href="mailto:slothstudio@mail.ru"
               target="_blank"
               className={`${font_caption.className} link text-peachy2`}
             >
-              ryazanov_suspense@mail.ru
+              slothstudio@mail.ru
             </a>
           </p>
-        </section>
+        </section> */}
       </article>
     </main>
   );

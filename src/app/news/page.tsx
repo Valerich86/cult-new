@@ -16,12 +16,13 @@ export default async function NewsPage() {
 
   try {
     news = await getNews();
-    if (news.length === 0) redirect("/");
   } catch (error) {
     console.error('Ошибка получения новостей:', error);
     return <p>Ошибка загрузки новостей</p>;
   }
-
+  
+  if (news.length === 0) redirect("/");
+  
   return (
     <main
       className="x-spacing pt-10 pb-40 relative overflow-hidden w-full"

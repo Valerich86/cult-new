@@ -1,9 +1,5 @@
 import "./globals.css";
 import type { Metadata } from "next";
-import {
-  YandexMetricaProvider,
-  standardYMInitParameters,
-} from "@artginzburg/next-ym";
 import { font_default } from "../lib/fonts";
 import Footer from "../components/UI/footer";
 import CookieBanner from "../components/UI/cookie-bunner";
@@ -46,8 +42,10 @@ export default function RootLayout({
       <body
         className={`min-h-full flex flex-col overflow-x-hidden ${font_default.className} text-brown bg-secondary`}
       >
-        <ConsentMetrica>{children}</ConsentMetrica>
-        <CookieBanner />
+        {/* <ConsentMetrica> */}
+          {children}
+          {/* </ConsentMetrica> */}
+        {/* <CookieBanner /> */}
         <Footer />
       </body>
     </html>
