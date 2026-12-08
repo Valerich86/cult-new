@@ -53,25 +53,15 @@ export default function MastersSection({ gallery, cloudPath }: Props) {
           return (
             <div
               key={i}
-              className={`absolute w-60 h-60 sm:w-80 sm:h-80 xl:w-60 xl:h-60 ${pos} rounded-full 
-                ${nextCircle ? "animate-circle z-50 border border-white/20 bg-[radial-gradient(circle_at_top_right,rgba(255,255,255,0.2)_20%,rgba(255,255,255,0.1)_60%)] backdrop-blur-sm scale-90" : ""}`}
-              // style={{
-              //   background: nextCircle
-              //     ? "radial-gradient(circle, rgba(255,235,190,0.85) 0%, rgba(255,215,140,0.3) 50%, transparent 72%)"
-              //     : "",
-              //   boxShadow: nextCircle
-              //     ? "0 0 60px 25px rgba(255,220,150,0.35), 0 0 120px 60px rgba(255,200,120,0.15)"
-              //     : "",
-              // }}
+              className={`absolute w-60 h-60 sm:w-80 sm:h-80 xl:w-60 xl:h-60 ${pos} rounded-full `}
             >
-              {/* {nextCircle && <div className="absolute inset-0 bg-noise-overlay z-10" />} */}
               <Image
                 src={images[i]}
                 alt={`Фото тату "${images[i]}"`}
                 width={300}
                 height={300}
                 loading="lazy"
-                style={{ borderRadius: curIndex === i ? "50%" : "" }}
+                // style={{ borderRadius: curIndex === i ? "50%" : "" }}
                 className={`object-cover h-full w-full object-center grayscale-80 transition-all duration-1000 shadow ${curIndex === i ? "opacity-100" : "opacity-0"}`}
               />
             </div>

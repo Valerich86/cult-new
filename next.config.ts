@@ -6,7 +6,8 @@ const nextConfig: NextConfig = {
     remotePatterns: [
       {
         protocol: 'https',
-        hostname: 'hb.ru-msk.vkcloud-storage.ru', 
+        hostname: 'hot.s3.netangels.cloud', 
+        // hostname: 'hb.ru-msk.vkcloud-storage.ru', 
         pathname: '/**', 
       },
       {

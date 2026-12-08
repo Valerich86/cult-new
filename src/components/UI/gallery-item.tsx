@@ -57,7 +57,7 @@ export default function GalleryItem({
         width: fullscreen ? "100vw" : "",
         height: fullscreen ? "100vh" : "",
         position: fullscreen ? "fixed" : "",
-        zIndex: fullscreen ? 60 : "",
+        zIndex: fullscreen ? 500 : "",
         top: fullscreen ? 0 : "",
         left: fullscreen ? 0 : "",
       }}

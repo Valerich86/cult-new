@@ -4,8 +4,11 @@ import {
   DeleteObjectCommand,
 } from "@aws-sdk/client-s3";
 
-export const baseUrl = "https://hb.ru-msk.vkcloud-storage.ru";
-export const bucketName = "cult-test";
+// export const baseUrl = "https://hb.ru-msk.vkcloud-storage.ru";
+// export const bucketName = "cult-test";
+
+export const baseUrl = "https://hot.s3.netangels.cloud";
+export const bucketName = "b74-cult";
 
 export function getCloudPath() {
   return `${baseUrl}/${bucketName}`;
@@ -27,14 +30,13 @@ export function getS3Client() {
 
   return new S3Client({
     endpoint: endpoint,
-    region: "ru-msk", // Обязательно для @aws-sdk/client-s3, даже при кастомном endpoint
+    region: "ru-ekt-1", // Обязательно для @aws-sdk/client-s3, даже при кастомном endpoint
     credentials: {
       accessKeyId,
       secretAccessKey,
     },
     forcePathStyle: true, // Критично для S3‑совместимых хранилищ (VK Cloud)
   });
-  // console.log("Да сколько можно уже!???")
 }
 
 export async function getGallery(folder: string, limit = 0, mix = false) {
